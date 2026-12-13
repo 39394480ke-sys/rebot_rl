@@ -39,14 +39,14 @@ def track(name="track_eval"):
     d = json.load(open(R / f"{name}.json"))
     ctrls = list(next(iter(d.values())).keys())
     for subset, title in (("generated", "生成的测试轨迹（圆、8 字、随机）"), ("shots", "cine 真实镜头")):
-        print(f"\n**{title}**：末端位置误差均方根（mm，越小越好），括号里是失败率\n")
+        print(f"\n**{title}**：末端位置误差均方根 mm / 高频抖动 mm（都是越小越好）\n")
         print("| 条件 | " + " | ".join(ctrls) + " |")
         print("| --- |" + " --- |" * len(ctrls))
         for c, row in d.items():
             cells = []
             for k in ctrls:
                 s = row[k][subset]
-                cells.append(f"{s['pos_rms_mm_mean']:.2f}" + (f" ({s['fail_rate']*100:.0f}%)" if s["fail_rate"] else ""))
+                cells.append(f"{s['pos_rms_mm_mean']:.2f} / {s['osc_mm_mean']:.2f}" + (f" (失败 {s['fail_rate']*100:.0f}%)" if s["fail_rate"] else ""))
             print(f"| {COND[c]} | " + " | ".join(cells) + " |")
 
 

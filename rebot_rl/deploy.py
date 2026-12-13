@@ -104,7 +104,7 @@ class DeployLoop:
         pending = []            # (cycle when it takes effect, residual target)
         res_target = np.zeros(N)
         last = None
-        pe, qs, tool = [], [], []
+        pe, qs, tool, gains = [], [], [], []
         for k in range(ref.T - 1):
             qm, dqm = s.measure()
             if glitch_at is not None and k == glitch_at:
@@ -139,6 +139,7 @@ class DeployLoop:
             if log:
                 qs.append(s.d.qpos.copy())
                 tool.append(p)
+                gains.append(self.safety.gain)
             if s.contact:
                 break
         pe = np.array(pe)
@@ -146,5 +147,5 @@ class DeployLoop:
                "contact": bool(s.contact), "tripped": self.safety.tripped,
                "max_joint_err": float(np.max(np.abs(ref.q[1:len(pe) + 1] - np.array(qs)))) if log else None}
         if log:
-            out.update(q=np.array(qs), tool=np.array(tool), pe=pe)
+            out.update(q=np.array(qs), tool=np.array(tool), pe=pe, gain=np.array(gains))
         return out

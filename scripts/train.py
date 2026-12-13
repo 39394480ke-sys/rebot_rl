@@ -31,6 +31,9 @@ def main():
     ap.add_argument("--base", default="B")
     ap.add_argument("--init", default=None, help="run dir to continue from (weights + normaliser)")
     ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--latency", default="0", help="track: policy latency in cycles, or 'rand' (0 or 1)")
+    ap.add_argument("--rate-w", type=float, default=0.1, help="track: action-change penalty weight")
+    ap.add_argument("--vel-w", type=float, default=0.0, help="track: tool velocity-error penalty weight")
     a = ap.parse_args()
 
     import torch
@@ -40,7 +43,8 @@ def main():
 
     kw = {"dr": a.dr}
     if a.task == "track":
-        kw.update(push=a.push, base=a.base)
+        kw.update(push=a.push, base=a.base, latency=None if a.latency == "rand" else int(a.latency), rate_w=a.rate_w,
+                  vel_w=a.vel_w)
     venv = SubprocVecEnv([make_env(a.task, i, kw) for i in range(a.n_envs)])
     out = ROOT / "runs" / a.name
     out.mkdir(parents=True, exist_ok=True)

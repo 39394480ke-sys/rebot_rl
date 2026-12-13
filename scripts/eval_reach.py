@@ -54,18 +54,22 @@ def main():
     ap.add_argument("--run", default="v1_reach")
     ap.add_argument("--episodes", type=int, default=300)
     ap.add_argument("--video", action="store_true")
+    ap.add_argument("--video-only", action="store_true")
     a = ap.parse_args()
     npz = export(ROOT / "runs" / a.run, ROOT / "results" / "policies" / f"{a.run}.npz",
                  meta={"task": "reach", "obs_dim": 43, "act": "a, joint velocity = v_max·a·|a|", "rate_hz": 100})
     pol = NumpyPolicy(npz)
+    if a.video_only:
+        a.episodes = 0
     # numpy export == SB3
     env = ReachEnv(seed=7)
     o, _ = env.reset(seed=7)
     diff = float(np.max(np.abs(pol(o) - torch_action(ROOT / "runs" / a.run, o))))
     print("numpy vs torch max |Δa|", diff)
     out = {"export_check_max_abs_diff": diff, "scripted": {}}
-    for who, name, dr in (("rl", "nominal", False), ("rl", "randomised", True),
-                          ("scripted", "nominal", False), ("scripted", "randomised", True)):
+    cases = (("rl", "nominal", False), ("rl", "randomised", True),
+             ("scripted", "nominal", False), ("scripted", "randomised", True))
+    for who, name, dr in cases if a.episodes else ():
         env = ReachEnv(dr=dr, seed=123)
         p_ = pol if who == "rl" else Scripted(env)
         res = [episode(env, p_, 50000 + i)[0] for i in range(a.episodes)]
@@ -82,12 +86,13 @@ def main():
             "start_dist_mm_median": float(np.median([r["d0_mm"] for r in res])),
         }
         print(who, name, tgt[name])
-    json.dump(out, open(ROOT / "results" / f"{a.run}.json", "w"), indent=1)
+    if a.episodes:
+        json.dump(out, open(ROOT / "results" / f"{a.run}.json", "w"), indent=1)
 
     if a.video:
         from rebot_rl.render import Panel, caption, label, write
         env = ReachEnv(seed=3)
-        panel = Panel(w=960, h=640)
+        panel = Panel(w=960, h=640, lookat=(0.0, 0.0, 0.3), distance=1.75, azimuth=135, elevation=-24)
         frames = []
         for i in range(8):
             r, qs, tool = episode(env, pol, 777 + i, log=True)
@@ -95,7 +100,8 @@ def main():
                 img = panel.frame(qs[k], markers=[(env.target, (0.95, 0.15, 0.1, 0.9), 0.012)],
                                   trail=tool[max(0, k - 150):k + 1:3], trail_rgba=(0.1, 0.5, 0.95, 0.6))
                 dist = np.linalg.norm(env.target - tool[k]) * 1000
-                img = label(img, [f"第 {i + 1} 个目标   距离 {dist:6.1f} mm", f"时间 {k * 0.01:4.2f} s"],
+                status = "" if k < len(qs) - 2 else ("  已到达，停稳" if r["success"] else ("  碰撞，结束" if r["contact"] else "  未到达"))
+                img = label(img, [f"第 {i + 1} 个目标   距离 {dist:6.1f} mm{status}", f"时间 {k * 0.01:4.2f} s"],
                             "V1：PPO 控制末端到达随机目标点（红球）")
                 frames.append(caption(img, "仿真：真机 MIT 控制律 + 实测摩擦 / 重力误差 + 延迟与量化；策略 100 Hz，纯 numpy 推理"))
             frames += [frames[-1]] * 15

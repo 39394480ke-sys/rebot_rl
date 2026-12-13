@@ -119,11 +119,16 @@ class TrackEnv(gym.Env):
     metadata = {"render_modes": []}
 
     def __init__(self, dr: bool = False, push: float = 0.0, base: str = "B", seed: int | None = None,
-                 bank: str | None = "data/refs/train_bank.npz", payload_max: float = 0.3, residual: bool = True):
+                 bank: str | None = "data/refs/train_bank.npz", payload_max: float = 0.3, residual: bool = True,
+                 latency: int | None = 0, rate_w: float = 0.1, vel_w: float = 0.0):
         self.sim = ArmSim(seed=seed)
         self.rng = np.random.default_rng(seed)
         self.dr, self.push, self.base, self.payload_max = dr, push, base, payload_max
         self.residual = residual
+        self.latency = latency        # cycles before a new residual takes effect; None = random 0 or 1
+        self.rate_w = rate_w          # weight of the action-change penalty (smoothness)
+        self.vel_w = vel_w            # weight of the tool velocity-error penalty (high-frequency shake)
+        self._vel = np.zeros(6)
         self.every = self.sim.cfg["policy_every"]
         self.bank_q = None
         if bank:
@@ -160,6 +165,7 @@ class TrackEnv(gym.Env):
             p = nominal_params(s)
         self.params = p
         s.apply(p)
+        self.ref_vel = np.gradient(self.ref.pos, s.ctrl_dt, axis=0)
         base = BaselineModel if self.base == "B" else BaselineCine
         self.ctrl = base(s, self.ref)
         q0 = self.ref.q[0] + (self.rng.normal(0, 0.003, N) if self.dr else 0)
@@ -167,6 +173,8 @@ class TrackEnv(gym.Env):
         self.k_cyc = 0
         self.a_prev = np.zeros(N)
         self.a_f = np.zeros(N)
+        self.res_cur = np.zeros(N)
+        self.lat = int(self.rng.integers(0, 2)) if self.latency is None else self.latency
         self.ei = np.zeros(N)
         self.qm, self.dqm = s.measure()
         return self._obs(), {}
@@ -176,10 +184,12 @@ class TrackEnv(gym.Env):
         a = np.clip(np.asarray(a, float), -1, 1) if self.residual else np.zeros(N)
         self.a_f = FILTER * self.a_f + (1 - FILTER) * a
         dq_res = self.a_f * RES_SCALE
-        for _ in range(self.every):
+        for c in range(self.every):
+            if c == self.lat:
+                self.res_cur = dq_res            # the policy's output reaches the command after `lat` cycles
             qm, dqm = s.measure()
             q_cmd, dq_cmd, tau = self.ctrl(self.k_cyc, qm, dqm)
-            s.cycle(q_cmd + dq_res, dq_cmd, tau, q_meas=qm)
+            s.cycle(q_cmd + self.res_cur, dq_cmd, tau, q_meas=qm)
             self.k_cyc += 1
             k = min(self.k_cyc, rf.T - 1)
             self.ei += (s.ctrl_dt / EI_TAU) * ((rf.q[k] - qm) - self.ei)
@@ -191,7 +201,12 @@ class TrackEnv(gym.Env):
         pe = np.linalg.norm(p - rf.pos[k])
         ae = rot_err(Rm, rf.rot[k])
         r = (np.exp(-pe / 0.002) + 0.5 * np.exp(-ae / 0.005) - 100.0 * pe
-             - 0.1 * np.sum((a - self.a_prev) ** 2) - 0.01 * np.sum(a ** 2))
+             - self.rate_w * np.sum((a - self.a_prev) ** 2) - 0.01 * np.sum(a ** 2))
+        if self.vel_w:
+            import mujoco
+            mujoco.mj_objectVelocity(s.m, s.d, mujoco.mjtObj.mjOBJ_SITE, s.tool, self._vel, 0)
+            ve = np.linalg.norm(self._vel[3:] - self.ref_vel[k])
+            r -= self.vel_w * ve / 0.01
         self.a_prev = a
         terminated = bool(s.contact) or bool(np.max(np.abs(rf.q[k] - s.d.qpos)) > 0.2)
         if terminated:

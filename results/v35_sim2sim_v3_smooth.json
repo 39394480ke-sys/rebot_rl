@@ -1,0 +1,640 @@
+{
+ "n_runs": 59,
+ "B_rms_mm_mean": 3.612575021774313,
+ "RL_rms_mm_mean": 2.1036655571148994,
+ "RL_better_frac": 0.8135593220338984,
+ "contacts": 0,
+ "trips": 0,
+ "infer_ms_median": 0.011374999303370714,
+ "infer_ms_p99": 0.014291543629951779,
+ "faults": [
+  {
+   "garbage_kind": "nan",
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.010615954437645625,
+   "garbage_rms_mm": 2.1955577154128294,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_kind": "random",
+   "garbage_tripped": "policy output chattering",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.029529192611662314,
+   "garbage_rms_mm": 6.8343930394535235,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_kind": "nan",
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.01196072072101928,
+   "garbage_rms_mm": 3.4833053992078917,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_kind": "random",
+   "garbage_tripped": "policy output chattering",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.02618189899796386,
+   "garbage_rms_mm": 1.8989272306343006,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_kind": "nan",
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.008802987246999905,
+   "garbage_rms_mm": 2.613565560809397,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_kind": "random",
+   "garbage_tripped": "policy output chattering",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.03262555180606175,
+   "garbage_rms_mm": 4.009653431268342,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_kind": "nan",
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.009563005226306265,
+   "garbage_rms_mm": 3.490264006377395,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_kind": "random",
+   "garbage_tripped": "policy output chattering",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.027350893103714746,
+   "garbage_rms_mm": 4.162629048590779,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_kind": "nan",
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.013927515368246546,
+   "garbage_rms_mm": 3.842878655135038,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_kind": "random",
+   "garbage_tripped": "policy output chattering",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.03294139436766291,
+   "garbage_rms_mm": 4.334352743735862,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  }
+ ],
+ "rows": [
+  {
+   "kind": "random",
+   "rl": 1.3534606611525155,
+   "b": 2.13117759651468,
+   "rl_max": 4.5226310319686975,
+   "b_max": 4.435037370467138,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 4.8543386062044345,
+   "b": 7.557758706406668,
+   "rl_max": 9.850620902902794,
+   "b_max": 17.801772480839592,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 3.297458721687521,
+   "b": 2.944537804085381,
+   "rl_max": 5.121277959539862,
+   "b_max": 5.682742957854309,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 1.6376015171625555,
+   "b": 1.3718146507640667,
+   "rl_max": 2.895411786989599,
+   "b_max": 2.1863568292036146,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.827005331976644,
+   "b": 2.546668527004406,
+   "rl_max": 8.307925618812298,
+   "b_max": 7.229638423805955,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.965052910118745,
+   "b": 3.9861272585289536,
+   "rl_max": 5.810188155574714,
+   "b_max": 8.41900050321844,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 3.298269913691383,
+   "b": 2.737158030906948,
+   "rl_max": 4.6499038046047465,
+   "b_max": 6.079803023072761,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 1.8552518678855192,
+   "b": 4.43450170323643,
+   "rl_max": 3.103068043856854,
+   "b_max": 8.991815732846469,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 3.253000741741888,
+   "b": 3.8767215020700605,
+   "rl_max": 5.024653157857367,
+   "b_max": 6.693788757529897,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.7820293138960044,
+   "b": 4.028723487145007,
+   "rl_max": 4.028749228896828,
+   "b_max": 5.6044053097246636,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 1.957379573966491,
+   "b": 4.828415974004906,
+   "rl_max": 3.3711699149010763,
+   "b_max": 8.716405038754075,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 0.9324972579604038,
+   "b": 1.4556111014054622,
+   "rl_max": 2.466674349086491,
+   "b_max": 3.2531238520749426,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.8892506942043243,
+   "b": 4.002017632938998,
+   "rl_max": 5.848139813990826,
+   "b_max": 8.960694112891678,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 1.9007593329347086,
+   "b": 7.877645098520087,
+   "rl_max": 4.488030383331621,
+   "b_max": 11.290553766496423,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 1.9068361765348605,
+   "b": 3.503960675938881,
+   "rl_max": 2.695378703377148,
+   "b_max": 7.5765461355178685,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 3.3249599564469197,
+   "b": 4.56936351761326,
+   "rl_max": 4.661026496939875,
+   "b_max": 8.304468166115424,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 3.5828675160655656,
+   "b": 4.753615546783473,
+   "rl_max": 6.371106171646749,
+   "b_max": 10.053050793703099,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.356615820571368,
+   "b": 4.565833298611405,
+   "rl_max": 4.419364971657751,
+   "b_max": 8.074318931814577,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 4.069761065940858,
+   "b": 1.9898877715553955,
+   "rl_max": 5.345628035980062,
+   "b_max": 2.8692585764849303,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 1.8431986803640328,
+   "b": 3.6115860813855996,
+   "rl_max": 3.3727399581356643,
+   "b_max": 4.8685543880263,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.3354960104767324,
+   "b": 4.295357597041522,
+   "rl_max": 4.25332969062022,
+   "b_max": 7.933303495997476,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.0989662464245282,
+   "b": 5.3383945038873755,
+   "rl_max": 6.238355446364969,
+   "b_max": 9.702948067182227,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 1.2000498340285912,
+   "b": 4.3279579097633185,
+   "rl_max": 3.4556127344559027,
+   "b_max": 6.786707815000344,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 2.076514856255497,
+   "b": 4.62987149737539,
+   "rl_max": 4.39561489332917,
+   "b_max": 8.072141989807347,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 1.5795617488513265,
+   "b": 2.180969240061397,
+   "rl_max": 3.374910579822703,
+   "b_max": 5.266571189354161,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.3877169423680615,
+   "b": 3.914321710585001,
+   "rl_max": 6.397245426555319,
+   "b_max": 8.11365199805236,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 1.578853391882479,
+   "b": 3.0169312594395157,
+   "rl_max": 2.8421288410084533,
+   "b_max": 4.777897348642651,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 0.8648546233525723,
+   "b": 2.644038656477788,
+   "rl_max": 2.56562116119131,
+   "b_max": 4.415068605547816,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.455561015445213,
+   "b": 5.69144409455266,
+   "rl_max": 5.1231277562486595,
+   "b_max": 10.569376205971352,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 1.6781418802188215,
+   "b": 2.322518546736114,
+   "rl_max": 3.492371004342384,
+   "b_max": 3.8319457327391473,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 1.3988129936237783,
+   "b": 5.386562553934774,
+   "rl_max": 3.2314936985711853,
+   "b_max": 8.133074479087643,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 1.6338756945187556,
+   "b": 2.108999842093799,
+   "rl_max": 2.98625780933655,
+   "b_max": 3.13658610545779,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 3.5902114161710617,
+   "b": 5.515384736831345,
+   "rl_max": 14.486730023428846,
+   "b_max": 16.12832653172755,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.102900444928753,
+   "b": 5.044472325935683,
+   "rl_max": 3.7257693302305195,
+   "b_max": 8.697122821898887,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 3.105110924548614,
+   "b": 6.178547607347357,
+   "rl_max": 4.522433723848553,
+   "b_max": 8.133281333899994,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 1.7485059011237747,
+   "b": 3.3470158456047376,
+   "rl_max": 4.017967810823174,
+   "b_max": 5.610350486757965,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.136477141954578,
+   "b": 4.5334937572257115,
+   "rl_max": 5.7105262122055445,
+   "b_max": 11.058264951583629,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.013455483472948,
+   "b": 5.665182347683725,
+   "rl_max": 4.332999649249785,
+   "b_max": 9.454826404931358,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 1.9946603728411196,
+   "b": 5.824828588713514,
+   "rl_max": 3.7224657096636107,
+   "b_max": 9.776510057055896,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 1.1613634059556506,
+   "b": 2.8238035081066934,
+   "rl_max": 2.326352966348092,
+   "b_max": 5.318561396262569,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 2.4526577552346334,
+   "b": 2.764121584811732,
+   "rl_max": 3.7151646065984854,
+   "b_max": 3.8100259000598053,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.0503891621044499,
+   "b": 1.718539477838466,
+   "rl_max": 2.6797696700918725,
+   "b_max": 2.4173592643070654,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.1375638074283614,
+   "b": 2.2754251102599694,
+   "rl_max": 2.286288046175894,
+   "b_max": 3.909855092863191,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 0.9328695788233647,
+   "b": 0.9228712362692449,
+   "rl_max": 1.7406070982658879,
+   "b_max": 1.8107362192751508,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.7254068790949764,
+   "b": 3.0637086886404417,
+   "rl_max": 2.753223602805885,
+   "b_max": 4.377274217431942,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.1799807646075222,
+   "b": 1.8127287059318884,
+   "rl_max": 2.311468583496681,
+   "b_max": 2.823174584683024,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.612668716994201,
+   "b": 2.431470605530167,
+   "rl_max": 2.6790269029762763,
+   "b_max": 4.8227655158730025,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 2.01818515595177,
+   "b": 1.8477430255278808,
+   "rl_max": 3.0870947782381877,
+   "b_max": 3.3282055877050913,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 0.9030090578522764,
+   "b": 0.7240661905153769,
+   "rl_max": 1.6341446767658583,
+   "b_max": 1.3851195897379847,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.9309946539118799,
+   "b": 8.112606292964758,
+   "rl_max": 4.407012372204776,
+   "b_max": 11.155327515501105,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 2.5020515917785193,
+   "b": 5.4498732159599,
+   "rl_max": 3.1950815085046127,
+   "b_max": 7.275429183232692,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.042248539414115,
+   "b": 0.9559257173682967,
+   "rl_max": 1.7427076718997234,
+   "b_max": 1.5136426288067484,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.940882489666592,
+   "b": 2.8383256268212698,
+   "rl_max": 4.720469284838912,
+   "b_max": 7.805061888303719,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 2.2096792918634085,
+   "b": 2.824346791490769,
+   "rl_max": 3.472974763917676,
+   "b_max": 5.266473705038996,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 2.0845184642593813,
+   "b": 4.517743168333761,
+   "rl_max": 5.668675944185164,
+   "b_max": 9.03331351689377,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 3.0913391052453547,
+   "b": 2.6640116019389946,
+   "rl_max": 9.40181730746789,
+   "b_max": 6.196006899305558,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 0.9851863352917519,
+   "b": 2.9621512708955886,
+   "rl_max": 1.163868028945805,
+   "b_max": 4.054638546736378,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 2.0265844388582064,
+   "b": 1.73481474857816,
+   "rl_max": 2.8100089460509974,
+   "b_max": 2.2068726887754795,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.261366092448691,
+   "b": 1.9582311301903013,
+   "rl_max": 1.613024430872223,
+   "b_max": 2.5910139735853495,
+   "contact": false,
+   "trip": null
+  }
+ ],
+ "P1": true,
+ "P2": true,
+ "P3": true,
+ "P4": true,
+ "P5": true
+}

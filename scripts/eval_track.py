@@ -8,6 +8,8 @@ Conditions:
                payload 0–0.3 kg with ±30 % calibration error)
   hard         1.5× the training ranges, payload up to 0.5 kg (outside training)
   push         randomised + 15 N pushes on the camera
+Policy latency: 1 cycle by default (as deployed). osc = RMS of the error minus its 0.2 s moving
+average: high-frequency shake, what a camera shows as vibration.
 References: 120 held-out generated ones (test_bank) + the reBot_cine shots that pass the collision check.
 """
 import argparse
@@ -55,7 +57,9 @@ def run(env, ref, params, seed, policy=None, log=False):
         if term or trunc:
             break
     pe, ae = np.array(pe), np.array(ae)
-    out = {"pos_rms_mm": float(np.sqrt(np.mean(pe ** 2)) * 1000), "pos_max_mm": float(pe.max() * 1000),
+    sm = np.convolve(pe, np.ones(20) / 20, "same")           # 0.2 s moving average
+    osc = float(np.sqrt(np.mean((pe - sm)[20:-20] ** 2)) * 1000) if len(pe) > 60 else 0.0
+    out = {"pos_rms_mm": float(np.sqrt(np.mean(pe ** 2)) * 1000), "pos_max_mm": float(pe.max() * 1000), "osc_mm": osc,
            "ang_rms_deg": float(np.degrees(np.sqrt(np.mean(ae ** 2)))), "failed": bool(term),
            "act_rate": float(np.sqrt(np.mean(np.diff(np.array(acts), axis=0) ** 2))) if len(acts) > 1 else 0.0}
     if log:
@@ -77,7 +81,7 @@ def summarise(rows):
     a = lambda k: np.array([r[k] for r in rows])  # noqa: E731
     return {"pos_rms_mm_mean": float(a("pos_rms_mm").mean()), "pos_rms_mm_p90": float(np.percentile(a("pos_rms_mm"), 90)),
             "pos_max_mm_mean": float(a("pos_max_mm").mean()), "ang_rms_deg_mean": float(a("ang_rms_deg").mean()),
-            "fail_rate": float(a("failed").mean()), "n": len(rows)}
+            "fail_rate": float(a("failed").mean()), "n": len(rows), "osc_mm_mean": float(a("osc_mm").mean())}
 
 
 def main():
@@ -85,10 +89,11 @@ def main():
     ap.add_argument("--policies", default="")
     ap.add_argument("--n", type=int, default=60)
     ap.add_argument("--out", default="track_eval")
+    ap.add_argument("--latency", type=int, default=1, help="policy latency in cycles (1 = as deployed)")
     a = ap.parse_args()
-    envA = TrackEnv(base="A", bank=None, residual=False, seed=1)
-    envB = TrackEnv(base="B", bank=None, residual=False, seed=1)
-    envP = TrackEnv(base="B", bank=None, residual=True, seed=1)
+    envA = TrackEnv(base="A", bank=None, residual=False, seed=1, latency=a.latency)
+    envB = TrackEnv(base="B", bank=None, residual=False, seed=1, latency=a.latency)
+    envP = TrackEnv(base="B", bank=None, residual=True, seed=1, latency=a.latency)
     ctrls = {"A_cine": (envA, None), "B_model_ff": (envB, None)}
     for p in filter(None, a.policies.split(",")):
         ctrls[f"RL_{p}"] = (envP, NumpyPolicy(ROOT / "results" / "policies" / f"{p}.npz"))
@@ -105,7 +110,7 @@ def main():
                 res[cond].setdefault(name, {})[subset] = summarise(rows)
                 s = res[cond][name][subset]
                 print(f"{cond:10s} {subset:9s} {name:18s} rms {s['pos_rms_mm_mean']:6.2f} mm  p90 {s['pos_rms_mm_p90']:6.2f}"
-                      f"  max {s['pos_max_mm_mean']:6.2f}  ang {s['ang_rms_deg_mean']:5.2f}°  fail {s['fail_rate']:.2f}")
+                      f"  max {s['pos_max_mm_mean']:6.2f}  ang {s['ang_rms_deg_mean']:5.2f}°  osc {s['osc_mm_mean']:.3f}  fail {s['fail_rate']:.2f}")
     json.dump(res, open(ROOT / "results" / f"{a.out}.json", "w"), indent=1)
 
 

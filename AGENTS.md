@@ -20,13 +20,16 @@ mamba activate rebot-rl
 python -m rebot_rl.model                 # 从 config 重新生成 assets/rebot_train.xml、rebot_full.xml
 python scripts/sysid.py                  # V0：用真机扫描数据辨识摩擦、重力误差，写 config/sysid.yaml
 python scripts/make_bank.py              # 生成训练 / 测试参考轨迹库
-python scripts/train.py --task reach --name v1_reach --steps 6e6
+python scripts/train.py --task reach --name v1_reach --steps 10e6
 python scripts/train.py --task track --name v2_track --steps 8e6
-python scripts/train.py --task track --name v3_robust --dr --push 15 --init v2_track --steps 12e6
+python scripts/train.py --task track --name v3_robust --dr --push 15 --init v2_track --steps 12e6 --lr 2e-4
+python scripts/train.py --task track --name v3_vel --dr --push 15 --init v3_robust --steps 10e6 --lr 2e-4 --latency rand --rate-w 0.3 --vel-w 0.3   # 最终策略
 python scripts/eval_reach.py --run v1_reach --video
-python scripts/export_policy.py v2_track v3_robust
-python scripts/eval_track.py --policies v2_track,v3_robust
-python scripts/render_track.py --policy v3_robust --ref eight --cond push --out v3_push
-python scripts/sim2sim.py --policy v3_robust
+python scripts/export_policy.py v2_track v3_robust v3_vel
+python scripts/eval_track.py --policies v2_track,v3_robust,v3_vel   # 默认策略晚一个周期生效，同时报高频抖动
+python scripts/render_track.py --policy v3_vel --ref eight --cond push --out v3_push
+python scripts/sim2sim.py --policy v3_vel
+cd scripts && python render_v35.py v3_vel && cd ..   # 安全层故障注入视频
+python scripts/make_reel.py                          # 拼总演示视频 results/videos/demo_reel.mp4
 tensorboard --logdir runs/tb
 ```
