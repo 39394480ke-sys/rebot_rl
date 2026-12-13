@@ -1,0 +1,342 @@
+{
+ "n_runs": 27,
+ "B_rms_mm_mean": 2.680567598006858,
+ "RL_rms_mm_mean": 2.0660151913567146,
+ "RL_better_frac": 0.7407407407407407,
+ "contacts": 0,
+ "trips": 0,
+ "infer_ms_median": 0.01958299253601581,
+ "infer_ms_p99": 0.027000001864507794,
+ "faults": [
+  {
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.01260375714120876,
+   "garbage_rms_mm": 2.952360281862701,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.015942824575550407,
+   "garbage_rms_mm": 5.698574706159729,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.013158715930120413,
+   "garbage_rms_mm": 3.587214812624457,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.021356553583002813,
+   "garbage_rms_mm": 2.5883847821944803,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.015914523978099115,
+   "garbage_rms_mm": 3.1501805753322754,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.018487099144170016,
+   "garbage_rms_mm": 3.2290178798712468,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.009175083913781523,
+   "garbage_rms_mm": 2.802909571488799,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.01138683913283045,
+   "garbage_rms_mm": 2.816512817321062,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.012313202868249886,
+   "garbage_rms_mm": 2.272442945389912,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  },
+  {
+   "garbage_tripped": "non-finite policy output",
+   "garbage_contact": false,
+   "garbage_max_joint_err": 0.012474685213586023,
+   "garbage_rms_mm": 1.858449131074424,
+   "glitch_tripped": "tracking error > 0.05 rad",
+   "glitch_contact": false
+  }
+ ],
+ "rows": [
+  {
+   "kind": "random",
+   "rl": 1.3129478963879333,
+   "b": 3.118222589465677,
+   "rl_max": 4.869700609343274,
+   "b_max": 10.562183382596954,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 4.736649737237103,
+   "b": 6.3342598765927836,
+   "rl_max": 7.201708758438518,
+   "b_max": 11.346018239419662,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 2.8538766369929185,
+   "b": 3.3305275507463787,
+   "rl_max": 4.1301422567356605,
+   "b_max": 7.0152554259505155,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 1.4547955701971635,
+   "b": 2.4029529720653526,
+   "rl_max": 2.5303641449754184,
+   "b_max": 4.012489849569502,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 2.4013501937116555,
+   "b": 2.7780078457105186,
+   "rl_max": 5.132696229804524,
+   "b_max": 7.822458180104226,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "random",
+   "rl": 1.855376922769522,
+   "b": 3.5548712701927436,
+   "rl_max": 4.0205060277314795,
+   "b_max": 8.443378816146812,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "circle",
+   "rl": 3.8219397844983765,
+   "b": 1.982511360048132,
+   "rl_max": 5.205209275086223,
+   "b_max": 4.322818968632456,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "eight",
+   "rl": 2.649164254474839,
+   "b": 2.851368005872716,
+   "rl_max": 3.828775689939801,
+   "b_max": 4.350834424517876,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 2.0667526392636653,
+   "b": 2.444801710889286,
+   "rl_max": 3.808234102960287,
+   "b_max": 4.715245329713232,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 2.3134298057737634,
+   "b": 1.5260037700510911,
+   "rl_max": 3.1582144899116975,
+   "b_max": 2.525414770272137,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.4405215738156902,
+   "b": 1.9475228133012283,
+   "rl_max": 2.562271722179799,
+   "b_max": 3.7253146258424104,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 0.6463947542947823,
+   "b": 1.4749784763252702,
+   "rl_max": 1.1613700817452413,
+   "b_max": 2.1562853295856086,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.6475921513038403,
+   "b": 1.0446283274281003,
+   "rl_max": 2.2931782897097563,
+   "b_max": 1.3492583831615252,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.539602551204508,
+   "b": 1.955580703768811,
+   "rl_max": 2.5445128477791386,
+   "b_max": 3.4344709566158675,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.4997246901060957,
+   "b": 1.3935280479251455,
+   "rl_max": 3.15833873638466,
+   "b_max": 2.794948844505379,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.2887429873107235,
+   "b": 3.999547828598163,
+   "rl_max": 2.5113124442666637,
+   "b_max": 5.633919174683045,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 2.3372667042905664,
+   "b": 3.633769198967277,
+   "rl_max": 3.55259681373522,
+   "b_max": 4.791749754042503,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 3.2792713631206842,
+   "b": 4.2450113118724575,
+   "rl_max": 6.029662300023771,
+   "b_max": 9.08652451522105,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 3.8092554171378206,
+   "b": 1.2540062297179588,
+   "rl_max": 5.352242293513803,
+   "b_max": 2.1812316139722028,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.0061781793381126,
+   "b": 1.6988344590623017,
+   "rl_max": 1.6928804090804834,
+   "b_max": 2.290013632564686,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.549840043322483,
+   "b": 2.4396621265701643,
+   "rl_max": 3.2804861329857107,
+   "b_max": 5.672586174456188,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.8715266968885929,
+   "b": 3.8521201821967384,
+   "rl_max": 3.552787615245415,
+   "b_max": 6.383346840335165,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.8050874564679769,
+   "b": 4.067904834434064,
+   "rl_max": 3.0404362462240213,
+   "b_max": 7.892297321993369,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.1708968854824817,
+   "b": 4.018098929134936,
+   "rl_max": 3.3397637385809964,
+   "b_max": 8.09912262885539,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 2.459675547272916,
+   "b": 0.9011589133380641,
+   "rl_max": 3.2814474027810476,
+   "b_max": 1.1952033802358806,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.549962126766518,
+   "b": 2.9612383886073403,
+   "rl_max": 1.9314712728785082,
+   "b_max": 3.8831745108092752,
+   "contact": false,
+   "trip": null
+  },
+  {
+   "kind": "shot",
+   "rl": 1.4145875972005664,
+   "b": 1.1642074233024688,
+   "rl_max": 1.6079291797110968,
+   "b_max": 1.5944328014084892,
+   "contact": false,
+   "trip": null
+  }
+ ],
+ "P1": true,
+ "P2": true,
+ "P3": true,
+ "P4": true,
+ "P5": true
+}

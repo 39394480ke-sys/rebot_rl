@@ -1,0 +1,27 @@
+# reBot B601-DM (cine build, camera bracket on link6), the arm this repo trains for.
+# Units: m, rad, s, N·m. Order: joint1 … joint6.
+# Sources (copied, see data/SOURCES.md):
+#   gains           reBot_cine pi/driver/real/hardware.yaml (2026-12-05)
+#   limits          URDF range shrunk 0.1 rad (the reBot_cine stage-4d rule; the calibrated values live on the
+#                   Raspberry Pi, which was offline when this repo was made)
+#   v_max, a_max    reBot_cine shared/robot/defaults/robot_config.json (the values used on the real arm in 4d)
+#   friction etc.   fitted here by scripts/sysid.py from the 2026-11-17 cine2 PD sweeps -> config/sysid.yaml
+
+joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+
+# MIT gains used on the real arm. motorbridge clamps kd to 5, so kd 8 on joint1-3 is really 5.
+kp: [120.0, 250.0, 120.0, 60.0, 60.0, 60.0]
+kd_set: [8.0, 8.0, 8.0, 2.0, 2.0, 2.0]
+kd: [5.0, 5.0, 5.0, 2.0, 2.0, 2.0]
+gravity_scale: [1.0, 1.0, 1.0, 1.05, 1.0, 1.0]   # multiplies the gravity feed-forward, as on the real arm
+tau_max: [27.0, 27.0, 27.0, 7.0, 7.0, 7.0]       # DM4340P x3, DM4310 x3 (peak torque)
+
+q_min: [-2.7, -3.04, -3.04, -1.77, -1.47, -3.04]
+q_max: [2.7, -0.1, -0.1, 1.47, 1.47, 3.04]
+v_max: [1.0, 1.0, 1.0, 1.5, 1.5, 1.5]
+a_max: [2.0, 2.0, 2.0, 3.0, 3.0, 3.0]
+z_min: 0.02          # tool0 must stay above the table
+
+control_dt: 0.005    # the real executor cycle (200 Hz)
+physics_dt: 0.001
+policy_every: 2      # policy acts every 2 cycles (100 Hz), like cine's TELEOP_EVERY

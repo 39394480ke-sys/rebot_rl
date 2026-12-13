@@ -1,0 +1,20 @@
+name: rebot-rl
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - mujoco==4.1.0
+      - gymnasium==1.4.0
+      - stable-baselines3==2.9.2
+      - torch==2.15.0
+      - tensorboard==2.22.0
+      - numpy==2.4.6
+      - scipy==1.17.1
+      - matplotlib==3.11.2
+      - pyyaml==6.0.4
+      - imageio==2.38.2
+      - imageio-ffmpeg==0.8.2
+      - tqdm==4.70.1
+      - rich==15.0.0

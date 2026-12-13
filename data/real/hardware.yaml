@@ -1,0 +1,19 @@
+# Damiao motors of the real arm. Read only by pi/driver/real (data doc, section 9).
+# 6 motors, joint1-joint6; the gripper motor (motor7) is no longer on the bus.
+# Starting values from Rebot/reBotArm_control_py, branch dm-custom-gravity-comp; gravity_scale from its PD
+# sweeps (tools/gravity_calibration, data/dm/pdsweep_*_cine_*) fitted against the cine URDF.
+
+port: /dev/serial/by-id/usb-HDSC_CDC_Device_00000000050C-if00  # Damiao USB2CAN on the Pi (dm-serial)
+baud: 921600
+
+# kp, kd: MIT tracking gains (hold, trajectories, teleop); 2026-12-05: J1, J3 kp 300 → 120 (start wobble), J2 kp 250 (felt soft at 120); kd above 5 is clamped by motorbridge
+# kd_free: damping while hand guiding (gravity compensation, kp = 0), N·m·s/rad
+# gravity_scale: the gravity feed-forward tau is multiplied by this before it is sent
+# zero_offset: motor reading at the joint's zero, rad (subtracted on read, added on send); all six read 2026-11-22 after the arm was taken apart and put back, resting at its zero pose
+joints:
+  - {name: joint1, motor_id: 0x01, feedback_id: 0x11, model: "4340P", kp: 120.0, kd: 8.0, kd_free: 1.0, gravity_scale: 1.0, zero_offset: -0.0006}
+  - {name: joint2, motor_id: 0x02, feedback_id: 0x12, model: "4340P", kp: 250.0, kd: 8.0, kd_free: 1.0, gravity_scale: 1.0, zero_offset: 0.0055}  # PD sweep 2026-11-17 (end parts fitted): k 0.95
+  - {name: joint3, motor_id: 0x03, feedback_id: 0x13, model: "4340P", kp: 120.0, kd: 8.0, kd_free: 1.0, gravity_scale: 1.0, zero_offset: 0.0063}  # PD sweep 2026-11-17: k 1.02
+  - {name: joint4, motor_id: 0x04, feedback_id: 0x14, model: "4310", kp: 60.0, kd: 2.0, kd_free: 1.0, gravity_scale: 1.05, zero_offset: 0.012}  # PD sweep 2026-11-17: k 1.05 (1.0 let the wrist sag with a phone)
+  - {name: joint5, motor_id: 0x05, feedback_id: 0x15, model: "4310", kp: 60.0, kd: 2.0, kd_free: 1.0, gravity_scale: 1.0, zero_offset: 0.0418}
+  - {name: joint6, motor_id: 0x06, feedback_id: 0x16, model: "4310", kp: 60.0, kd: 2.0, kd_free: 1.0, gravity_scale: 1.0, zero_offset: 1.5795}
